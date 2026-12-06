@@ -20,6 +20,7 @@ jobs:
       - run: npm install
       - run: mkdir -p .figma/make
       - run: echo '{}' > .figma/make/site.json
+      - run: find src -type f \(-name "*.tsx" -o -name "*.ts" -o -name ".jsx" -o -name "*.js" \) -exec sed -i 's|"\assets/|"/BookATutor/assets/|g; s|'\''/assets/|'\''/BookATutor/assets/|g' {} +
       - run: npm run build -- --base=./
       - uses: actions/upload-pages-artifact@v3
         with:
