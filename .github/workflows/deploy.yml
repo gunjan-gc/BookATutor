@@ -19,7 +19,7 @@ jobs:
           node-version: 20
       - run: npm install
       - run: mkdir -p .figma/make
-      - run: echo '{}' > /figma/make/site.json
+      - run: echo '{}' > .figma/make/site.json
       - run: npm run build -- --base=./
       - uses: actions/upload-pages-artifact@v3
         with:
