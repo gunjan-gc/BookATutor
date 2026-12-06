@@ -1,0 +1,28 @@
+name: Deploy Figma Make to GitHub Pages
+
+on:
+  push:
+    branches: [updated-prototype2]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: mkdir -p .figma/make
+      - run: test -f .figma/make/site.json || echo '{}' > .figma/make/site.json
+      - run: node -e 'const fs=require("fs"),p=require("path");const w=d=>fs.readdirSync(d).forEach(f=>{const x=p.join(d,f);fs.statSync(x).isDirectory()?w(x):/\.(tsx|ts|jsx|js)$/.test(f)&&fs.writeFileSync(x,fs.readFileSync(x,"utf8").replace(/(["'\''])\/assets\//g,"$1/BookATutor/assets/"))});fs.existsSync("src")&&w("src")'
+      - run: npm run build -- --base=/BookATutor/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - uses: actions/deploy-pages@v4
